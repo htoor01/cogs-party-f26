@@ -1,12 +1,13 @@
-# COGS Party F26 - Group 2
-For Rutgers COGS Party F26
+# COGS Party - Fall 2026, Group 2
 
-Game requirements (must have features):
-- A scoreboard of some sort
-- Local multiplayer
+View all COGS Party submissions: `https://cogs.club/projects` (search "COGS party")
+
+All COGS Party mini-games must have local multiplayer and a scoreboard feature.
 
 ## Basic GDD:
-Platformer, race to the summit. It will be a 2d side-view, VERY simple pixel art. Slime blobs will be our players. We dont have time for music so dont worry about that.
+### (Tentative) Project Name: `Climberz`  
+
+Platformer, race to the summit. It will be a 2d side-view, built using Godot/GDScript, with a simple pixel art style. We dont have time for music so dont worry about that.
 
 ### The CORE functionality is:
 
