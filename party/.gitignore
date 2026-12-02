@@ -1,4 +1,6 @@
-# exported builds are large; regenerate with Project > Export > Export All
-Climberz/windows/
-Climberz/macos/
-Climberz/linux/
+# exported builds are large; regenerate with Project > Export > Export All.
+# Keep the empty folders so Godot has somewhere to export to.
+Climberz/windows/*
+Climberz/macos/*
+Climberz/linux/*
+!Climberz/*/.gitkeep
