@@ -5,8 +5,7 @@ View all COGS Party submissions: `https://cogs.club/projects` (search "COGS part
 All COGS Party mini-games must have local multiplayer and a scoreboard feature.
 
 ## Basic Design:
-### (Tentative) Project Name: `Climberz`  
-### Dev-log: `coming soon`
+### Project Name: `Climberz` 
 
 Platformer, race to the summit. It will be a 2d side-view, built using Godot/GDScript, with a simple pixel art style. We dont have time for music so dont worry about that.
 
