@@ -18,9 +18,3 @@ There will be points (scoreboard) that will calculate: how high you got and how 
 Most platforms are stable. Some are fragile (will break after a few seconds of standing on them).  
 
 There will be checkpoints. Players will activate a checkpoint by reaching that platform. But they don't have to use that checkpoint if they dont want to lose points.
-
-### IF we have time:
-
-On the way up, there can be mobs who will give knockback. You will have a whip to defeat them (if it connects, the mob dies; no healthbar system, just connection). You can also use this whip to try and knock your rival down (if it connects, your rival will get knockback).
-
-Maybe some game item shop after that, coins from beating mobs.
