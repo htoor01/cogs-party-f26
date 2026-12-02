@@ -82,7 +82,7 @@ func show_center(text: String) -> void:
 	_center_label.text = text
 
 
-func show_final(players: Array[Player], reason: String) -> void:
+func show_final(players: Array[Player], reason: String, party_points: Array[int]) -> void:
 	_center_label.text = ""
 	for c in _final_box.get_children():
 		c.queue_free()
@@ -96,11 +96,11 @@ func show_final(players: Array[Player], reason: String) -> void:
 	_add_row_label(reason, 18, Color(0.85, 0.85, 0.85))
 
 	var grid := GridContainer.new()
-	grid.columns = 5
+	grid.columns = 6
 	grid.add_theme_constant_override("h_separation", 28)
 	grid.add_theme_constant_override("v_separation", 8)
 	_final_box.add_child(grid)
-	for h in ["", "Height", "Checkpoints", "Summit", "Score"]:
+	for h in ["", "Height", "Checkpoints", "Summit", "Score", "Party pts"]:
 		_grid_cell(grid, h, Color(0.7, 0.7, 0.7))
 	for p in players:
 		_grid_cell(grid, "P%d" % p.player_id, p.color.lightened(0.3))
@@ -108,6 +108,7 @@ func show_final(players: Array[Player], reason: String) -> void:
 		_grid_cell(grid, "%d (-%d)" % [p.checkpoints_used, p.checkpoints_used * Player.CHECKPOINT_PENALTY])
 		_grid_cell(grid, "+%d" % Player.SUMMIT_BONUS if p.summited else "-")
 		_grid_cell(grid, str(p.score()), Color.WHITE, 24)
+		_grid_cell(grid, "+%d" % party_points[p.player_id - 1], Color("ffd34d"), 24)
 
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -119,7 +120,7 @@ func show_final(players: Array[Player], reason: String) -> void:
 	again.pressed.connect(func(): play_again.emit())
 	buttons.add_child(again)
 	var q := Button.new()
-	q.text = "Quit"
+	q.text = "Finish"
 	q.custom_minimum_size = Vector2(160, 44)
 	q.pressed.connect(func(): quit.emit())
 	buttons.add_child(q)

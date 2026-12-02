@@ -1,14 +1,19 @@
 extends Node
 ## Game controller: split-screen setup, round timer, win conditions.
+## Hooks into the COGS Party launcher through the MiniGameManager node.
 
 const GAME_TIME := 180.0
 const COUNTDOWN := 3.0
 const LEVEL_WIDTH := 640.0
 const PLAYER_COLORS := [Color("e05050"), Color("4f7fe0")]
+## COGS Party points by placing: 1st, 2nd. Tied players share the higher placing.
+const PARTY_POINTS := [3, 1]
 
-enum State { COUNTDOWN, PLAYING, OVER }
+enum State { WAITING, COUNTDOWN, PLAYING, OVER }
 
-var state := State.COUNTDOWN
+@onready var mini_game_manager: MiniGameManager = $MiniGameManager
+
+var state := State.WAITING
 var time_left := GAME_TIME
 var countdown := COUNTDOWN
 var players: Array[Player] = []
@@ -18,6 +23,11 @@ var hud: Hud
 
 func _ready() -> void:
 	_setup_input()
+	mini_game_manager.game_started.connect(_on_game_started)
+
+
+## Called by MiniGameManager once the launcher's save file (or dummy data) is loaded.
+func _on_game_started(player_data: Array) -> void:
 
 	# --- split screen: two SubViewports sharing one 2D world ---
 	var bg := ColorRect.new()
@@ -58,7 +68,7 @@ func _ready() -> void:
 		var p := Player.new()
 		p.player_id = i + 1
 		p.prefix = "p%d_" % (i + 1)
-		p.color = PLAYER_COLORS[i]
+		p.color = player_data[i].color if i < player_data.size() else PLAYER_COLORS[i]
 		p.position = Vector2(LEVEL_WIDTH * (0.35 + 0.3 * i), -Player.SIZE.y / 2.0)
 		p.summit_reached.connect(_on_summit_reached)
 		world.add_child(p)
@@ -78,10 +88,13 @@ func _ready() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.play_again.connect(func(): get_tree().reload_current_scene())
-	hud.quit.connect(func(): get_tree().quit())
+	hud.quit.connect(_submit_results)
+	state = State.COUNTDOWN
 
 
 func _process(delta: float) -> void:
+	if state == State.WAITING:
+		return
 	for i in 2:
 		cameras[i].position = players[i].position + Vector2(0, -80)
 
@@ -113,7 +126,28 @@ func _end_game(reason: String) -> void:
 	state = State.OVER
 	for p in players:
 		p.frozen = true
-	hud.show_final(players, reason)
+	hud.show_final(players, reason, _party_points())
+
+
+## Party points per player index, ranked by in-game score.
+func _party_points() -> Array[int]:
+	var pts: Array[int] = []
+	for p in players:
+		var place := 0
+		for other in players:
+			if other.score() > p.score():
+				place += 1
+		pts.append(PARTY_POINTS[mini(place, PARTY_POINTS.size() - 1)])
+	return pts
+
+
+## Hands results to the launcher and quits (MiniGameManager.end_game quits the app).
+func _submit_results() -> void:
+	var pts := _party_points()
+	var results := []
+	for i in players.size():
+		results.append({"player": i, "points": pts[i]})
+	mini_game_manager.end_game(results)
 
 
 func _setup_input() -> void:

@@ -1,0 +1,14 @@
+{
+  "title": "Climberz",
+  "description": "Race your rival to the summit! 3 minutes to climb as high as you can — watch out for fragile platforms.",
+  "date": "12/1/2026",
+  "developers": ["COGS Party F26 Group 2"],
+  "engine": "Godot",
+  "min_players": 2,
+  "max_players": 2,
+  "builds": {
+    "windows": "./windows/Climberz.exe",
+    "macos": "./macos/Climberz.app",
+    "linux": "./linux/Climberz.x86_64"
+  }
+}
