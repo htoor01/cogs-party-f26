@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/cogs_party/mini_game_manager.gd" id="2"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1")
+
+[node name="MiniGameManager" type="Node" parent="."]
+script = ExtResource("2")
+game_name = "Climberz"
+min_player_count = 2
+max_player_count = 2

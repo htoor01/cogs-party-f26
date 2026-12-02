@@ -1,0 +1,4 @@
+# exported builds are large; regenerate with Project > Export > Export All
+Climberz/windows/
+Climberz/macos/
+Climberz/linux/
